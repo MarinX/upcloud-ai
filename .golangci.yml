@@ -1,0 +1,54 @@
+version: "2"
+
+linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - revive
+    - ineffassign
+    - unused
+    - misspell
+    - nakedret
+    - bodyclose
+    - gocritic
+    - makezero
+    - gosec
+    - errorlint
+    - noctx
+    - contextcheck
+    - sloglint
+
+  settings:
+    revive:
+      # Without this, listing any rule turns off all other revive rules
+      # (the old config had that bug: revive ran with no rules at all).
+      enable-default-rules: true
+      rules:
+        - name: package-comments
+          disabled: true
+
+  exclusions:
+    rules:
+      # Fake ucat_... tokens in tests are not credentials (G101). Tests build
+      # and run our own binary from a temp path (G204).
+      - path: _test\.go
+        linters:
+          - gosec
+        text: G101|G204
+    paths:
+      - spikes/ # phase 0 throwaway code, deleted after phase 0
+
+formatters:
+  enable:
+    - gofmt
+  exclusions:
+    paths:
+      - spikes/
+
+output:
+  formats:
+    text:
+      colors: true
+      print-issued-lines: true
+      print-linter-name: true

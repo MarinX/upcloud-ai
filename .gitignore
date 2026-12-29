@@ -1,0 +1,4 @@
+# GoReleaser output
+dist/
+# Local builds (make build)
+bin/
